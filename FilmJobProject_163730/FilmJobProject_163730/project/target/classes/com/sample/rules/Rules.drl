@@ -1,0 +1,553 @@
+package com.sample.rules
+
+import java.util.List;
+import java.util.Arrays;
+
+declare Question
+    id : String
+    text : String
+    options : List
+end
+
+declare Answer
+    questionId : String
+    value : String
+end
+
+declare Result
+    value : String
+end
+
+rule "Init"
+when
+    not Answer(questionId == "MoneyAboveElse")
+    not Question()
+then
+    insert(new Question(
+        "MoneyAboveElse",
+        "Do you appreciate money above all else?",
+        Arrays.asList("Yes", "No")
+    ));
+end
+
+rule "Ask HaveMoney"
+when
+    Answer(questionId == "MoneyAboveElse", value == "Yes")
+    not Answer(questionId == "HaveMoney")
+    not Question()
+then
+    insert(new Question(
+        "HaveMoney",
+        "Do you have money?",
+        Arrays.asList("Yes", "No")
+    ));
+end
+
+rule "Studio head"
+when
+    Answer(questionId == "HaveMoney", value == "Yes")
+    not Result()
+then
+    insert(new Result("Studio head"));
+end
+
+rule "Dairy owner"
+when
+    Answer(questionId == "HaveMoney", value == "No")
+    not Result()
+then
+    insert(new Result("Dairy owner"));
+end
+
+rule "Ask ExcitedAboutOthersIdea"
+when
+    Answer(questionId == "MoneyAboveElse", value == "No")
+    not Answer(questionId == "ExcitedAboutOthersIdea")
+    not Question()
+then
+    insert(new Question(
+        "ExcitedAboutOthersIdea",
+        "Can you get excited about someone else's idea?",
+        Arrays.asList(
+            "Not really",
+            "Sure but I'll make it mine",
+            "I can fake it"
+        )
+    ));
+end
+
+rule "Ask LiteraryTalent"
+when
+    Answer(questionId == "ExcitedAboutOthersIdea", value == "Not really")
+    not Answer(questionId == "LiteraryTalent")
+    not Question()
+then
+    insert(new Question(
+        "LiteraryTalent",
+        "Do you have exceptional literary talent?",
+        Arrays.asList("Yes", "I think so", "No")
+    ));
+end
+
+rule "Screenwriter"
+when
+    Answer(questionId == "LiteraryTalent", value == "Yes")
+    not Result()
+then
+    insert(new Result("Screenwriter"));
+end
+
+rule "Blogger"
+when
+    Answer(questionId == "LiteraryTalent", value == "I think so")
+    not Result()
+then
+    insert(new Result("Blogger"));
+end
+
+rule "Ask BitterAboutLiteraryTalent"
+when
+    Answer(questionId == "LiteraryTalent", value == "No")
+    not Answer(questionId == "BitterAboutLiteraryTalent")
+    not Question()
+then
+    insert(new Question(
+        "BitterAboutLiteraryTalent",
+        "Are you bitter about it?",
+        Arrays.asList("Yes", "No")
+    ));
+end
+
+rule "Film critic"
+when
+    Answer(questionId == "BitterAboutLiteraryTalent", value == "Yes")
+    not Result()
+then
+    insert(new Result("Film critic"));
+end
+
+rule "Starving writer"
+when
+    Answer(questionId == "BitterAboutLiteraryTalent", value == "No")
+    not Result()
+then
+    insert(new Result("Starving writer"));
+end
+
+rule "Ask ExceptionalTalent"
+when
+    Answer(questionId == "ExcitedAboutOthersIdea", value == "Sure but I'll make it mine")
+    not Answer(questionId == "ExceptionalTalent")
+    not Question()
+then
+    insert(new Question(
+        "ExceptionalTalent",
+        "Do you have exceptional talent?",
+        Arrays.asList("Yes", "No")
+    ));
+end
+
+rule "Ask UnknownOrFemale"
+when
+    Answer(questionId == "ExceptionalTalent", value == "Yes")
+    not Answer(questionId == "UnknownOrFemale")
+    not Question()
+then
+    insert(new Question(
+        "UnknownOrFemale",
+        "Are you unknown and/or female?",
+        Arrays.asList("Yes", "No")
+    ));
+end
+
+rule "Indie filmmaker"
+when
+    Answer(questionId == "UnknownOrFemale", value == "Yes")
+    not Result()
+then
+    insert(new Result("Indie filmmaker"));
+end
+
+rule "Director"
+when
+    Answer(questionId == "UnknownOrFemale", value == "No")
+    not Result()
+then
+    insert(new Result("Director"));
+end
+
+rule "Ask BitterAboutTalent"
+when
+    Answer(questionId == "ExceptionalTalent", value == "No")
+    not Answer(questionId == "BitterAboutTalent")
+    not Question()
+then
+    insert(new Question(
+        "BitterAboutTalent",
+        "Are you bitter about it?",
+        Arrays.asList("Yes", "It's not about talent but hard work!")
+    ));
+end
+
+rule "Head of film commission"
+when
+    Answer(questionId == "BitterAboutTalent", value == "Yes")
+    not Result()
+then
+    insert(new Result("Head of film commission"));
+end
+
+rule "Film school teacher"
+when
+    Answer(questionId == "BitterAboutTalent", value == "It's not about talent but hard work!")
+    not Result()
+then
+    insert(new Result("Film school teacher"));
+end
+
+rule "Ask VisuallyOriented"
+when
+    Answer(questionId == "ExcitedAboutOthersIdea", value == "I can fake it")
+    not Answer(questionId == "VisuallyOriented")
+    not Question()
+then
+    insert(new Question(
+        "VisuallyOriented",
+        "Are you visually oriented?",
+        Arrays.asList("Yes", "No", "You mean the way I look?")
+    ));
+end
+
+rule "Ask PolishTheTurd"
+when
+    Answer(questionId == "VisuallyOriented", value == "Yes")
+    not Answer(questionId == "PolishTheTurd")
+    not Question()
+then
+    insert(new Question(
+        "PolishTheTurd",
+        "Do you like polishing the turd?",
+        Arrays.asList("Yes", "No")
+    ));
+end
+
+rule "Ask AlsoTherapist"
+when
+    Answer(questionId == "PolishTheTurd", value == "Yes")
+    not Answer(questionId == "AlsoTherapist")
+    not Question()
+then
+    insert(new Question(
+        "AlsoTherapist",
+        "Are you also a therapist?",
+        Arrays.asList("Yes", "No")
+    ));
+end
+
+rule "Make-up artist"
+when
+    Answer(questionId == "AlsoTherapist", value == "Yes")
+    not Result()
+then
+    insert(new Result("Make-up artist"));
+end
+
+rule "Editor"
+when
+    Answer(questionId == "AlsoTherapist", value == "No")
+    not Result()
+then
+    insert(new Result("Editor"));
+end
+
+rule "Ask BabyFacedOrFemale"
+when
+    Answer(questionId == "PolishTheTurd", value == "No")
+    not Answer(questionId == "BabyFacedOrFemale")
+    not Question()
+then
+    insert(new Question(
+        "BabyFacedOrFemale",
+        "Are you baby-faced and/or female?",
+        Arrays.asList("Yes", "No")
+    ));
+end
+
+rule "Ask CoolerThanFonzie"
+when
+    Answer(questionId == "BabyFacedOrFemale", value == "No")
+    not Answer(questionId == "CoolerThanFonzie")
+    not Question()
+then
+    insert(new Question(
+        "CoolerThanFonzie",
+        "Are u cooler than Fonzie?",
+        Arrays.asList("Yes", "No")
+    ));
+end
+
+rule "D.P. (DOP)"
+when
+    Answer(questionId == "CoolerThanFonzie", value == "Yes")
+    not Result()
+then
+    insert(new Result("D.P. (DOP)"));
+end
+
+rule "Gaffer"
+when
+    Answer(questionId == "CoolerThanFonzie", value == "No")
+    not Result()
+then
+    insert(new Result("Gaffer"));
+end
+
+rule "Ask ToldWhatToDo"
+when
+    Answer(questionId == "BabyFacedOrFemale", value == "Yes")
+    not Answer(questionId == "ToldWhatToDo")
+    not Question()
+then
+    insert(new Question(
+        "ToldWhatToDo",
+        "Do you want to be told what to do?",
+        Arrays.asList("Yes", "No")
+    ));
+end
+
+rule "Ask SecretlyWantToDirect"
+when
+    Answer(questionId == "ToldWhatToDo", value == "No")
+    not Answer(questionId == "SecretlyWantToDirect")
+    not Question()
+then
+    insert(new Question(
+        "SecretlyWantToDirect",
+        "Do you secretly want to direct?",
+        Arrays.asList("Yes", "It's not a secret")
+    ));
+end
+
+rule "Wardrobe"
+when
+    Answer(questionId == "SecretlyWantToDirect", value == "Yes")
+    not Result()
+then
+    insert(new Result("Wardrobe"));
+end
+
+rule "Art director"
+when
+    Answer(questionId == "SecretlyWantToDirect", value == "It's not a secret")
+    not Result()
+then
+    insert(new Result("Art director"));
+end
+
+rule "Ask EnjoyWaiting"
+when
+    Answer(questionId == "ToldWhatToDo", value == "Yes")
+    not Answer(questionId == "EnjoyWaiting")
+    not Question()
+then
+    insert(new Question(
+        "EnjoyWaiting",
+        "Do you enjoy waiting around doing nothing?",
+        Arrays.asList("Yes", "No")
+    ));
+end
+
+rule "Wardrobe assist"
+when
+    Answer(questionId == "EnjoyWaiting", value == "Yes")
+    not Result()
+then
+    insert(new Result("Wardrobe assist"));
+end
+
+rule "Camera assist"
+when
+    Answer(questionId == "EnjoyWaiting", value == "No")
+    not Result()
+then
+    insert(new Result("Camera assist"));
+end
+
+rule "Ask WildImagination"
+when
+    Answer(questionId == "VisuallyOriented", value == "You mean the way I look?")
+    not Answer(questionId == "WildImagination")
+    not Question()
+then
+    insert(new Question(
+        "WildImagination",
+        "Do you have a wild imagination and no shame?",
+        Arrays.asList("Yes", "No")
+    ));
+end
+
+rule "Extra"
+when
+    Answer(questionId == "WildImagination", value == "No")
+    not Result()
+then
+    insert(new Result("Extra"));
+end
+
+rule "Ask YoungAndHot"
+when
+    Answer(questionId == "WildImagination", value == "Yes")
+    not Answer(questionId == "YoungAndHot")
+    not Question()
+then
+    insert(new Question(
+        "YoungAndHot",
+        "Are you young and HOT?",
+        Arrays.asList("Yes", "Hot!", "No")
+    ));
+end
+
+rule "Actor"
+when
+    Answer(questionId == "YoungAndHot", value == "Yes")
+    not Result()
+then
+    insert(new Result("Actor"));
+end
+
+rule "Acting teacher"
+when
+    Answer(questionId == "YoungAndHot", value == "Hot!")
+    not Result()
+then
+    insert(new Result("Acting teacher"));
+end
+
+rule "Character actor"
+when
+    Answer(questionId == "YoungAndHot", value == "No")
+    not Result()
+then
+    insert(new Result("Character actor"));
+end
+
+rule "Ask CleaningUpMess"
+when
+    Answer(questionId == "VisuallyOriented", value == "No")
+    not Answer(questionId == "CleaningUpMess")
+    not Question()
+then
+    insert(new Question(
+        "CleaningUpMess",
+        "Are you skilled at cleaning up other people's mess?",
+        Arrays.asList("Yes", "No")
+    ));
+end
+
+rule "Ask StressAboutMess"
+when
+    Answer(questionId == "CleaningUpMess", value == "Yes")
+    not Answer(questionId == "StressAboutMess")
+    not Question()
+then
+    insert(new Question(
+        "StressAboutMess",
+        "Do you stress about it?",
+        Arrays.asList("Yes", "No")
+    ));
+end
+
+rule "Producer"
+when
+    Answer(questionId == "StressAboutMess", value == "Yes")
+    not Result()
+then
+    insert(new Result("Producer"));
+end
+
+rule "Catering"
+when
+    Answer(questionId == "StressAboutMess", value == "No")
+    not Result()
+then
+    insert(new Result("Catering"));
+end
+
+rule "Ask Musical"
+when
+    Answer(questionId == "CleaningUpMess", value == "No")
+    not Answer(questionId == "Musical")
+    not Question()
+then
+    insert(new Question(
+        "Musical",
+        "Are you musical?",
+        Arrays.asList("Yes", "No")
+    ));
+end
+
+rule "Ask ArmsOfSteel"
+when
+    Answer(questionId == "Musical", value == "Yes")
+    not Answer(questionId == "ArmsOfSteel")
+    not Question()
+then
+    insert(new Question(
+        "ArmsOfSteel",
+        "Do you have arms of steel?",
+        Arrays.asList("Yes", "No")
+    ));
+end
+
+rule "Soundie"
+when
+    Answer(questionId == "ArmsOfSteel", value == "Yes")
+    not Result()
+then
+    insert(new Result("Soundie"));
+end
+
+rule "Composer"
+when
+    Answer(questionId == "ArmsOfSteel", value == "No")
+    not Result()
+then
+    insert(new Result("Composer"));
+end
+
+rule "Ask WhatCanYouDo"
+when
+    Answer(questionId == "Musical", value == "No")
+    not Answer(questionId == "WhatCanYouDo")
+    not Question()
+then
+    insert(new Question(
+        "WhatCanYouDo",
+        "What CAN you do?",
+        Arrays.asList("Joke", "Sit", "Drive")
+    ));
+end
+
+rule "Grip"
+when
+    Answer(questionId == "WhatCanYouDo", value == "Joke")
+    not Result()
+then
+    insert(new Result("Grip"));
+end
+
+rule "Audience"
+when
+    Answer(questionId == "WhatCanYouDo", value == "Sit")
+    not Result()
+then
+    insert(new Result("Audience"));
+end
+
+rule "Runner"
+when
+    Answer(questionId == "WhatCanYouDo", value == "Drive")
+    not Result()
+then
+    insert(new Result("Runner"));
+end
